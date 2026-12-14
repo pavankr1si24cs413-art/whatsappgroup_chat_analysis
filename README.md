@@ -14,15 +14,33 @@ A complete, end-to-end Natural Language Processing (NLP) web application for ana
 
 ## How to Run
 
+### 1. Clone the repository
 ```bash
-cd /Users/pavankr/.gemini/antigravity/scratch/whatsapp-chat-nlp
-chmod +x run.sh
+git clone https://github.com/pavankr1si24cs413-art/whatsappgroup_chat_analysis.git
+cd whatsappgroup_chat_analysis
+```
+
+### 2. Install dependencies & start the server
+
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ./run.sh
+```
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+$env:PYTHONPATH="src"; python -m uvicorn whatsapp_nlp.app:app --host 127.0.0.1 --port 8080
 ```
 
 Then open **http://127.0.0.1:8080** in your browser.
 
-> You can click **Load Sample Chat** right away to explore two built-in realistic group chats without exporting anything first.
+> A built-in sample group chat loads automatically on startup, and you can switch samples or upload your own `.txt` / `.zip` WhatsApp export anytime.
 
 ## How to Export a WhatsApp Chat
 
@@ -32,7 +50,7 @@ Then open **http://127.0.0.1:8080** in your browser.
 ## Project Structure
 
 ```text
-whatsapp-chat-nlp/
+whatsappgroup_chat_analysis/
 ├── README.md
 ├── requirements.txt
 ├── run.sh
@@ -58,5 +76,5 @@ whatsapp-chat-nlp/
 ## Running Tests
 
 ```bash
-PYTHONPATH=src /opt/homebrew/bin/python3.11 -m unittest discover -s tests -v
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```

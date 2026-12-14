@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 
 PYTHON_BIN=""
 for candidate in \
+  ".venv/bin/python" \
   "/opt/homebrew/bin/python3.11" \
   "$(command -v python3.11 || true)" \
   "$(command -v python3 || true)"; do
