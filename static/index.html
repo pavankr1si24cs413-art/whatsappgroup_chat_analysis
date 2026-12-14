@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') || 'light dark';
+    } catch (e) {}
+  </script>
+  <title>ChatPulse — WhatsApp Group Chat NLP Analyzer</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            <path d="M8 12h2l1.5-3 2 6 1.5-3H17"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">ChatPulse</span>
+          <span class="brand-tag">WhatsApp NLP Suite</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" id="btn-export-guide">
+          <span aria-hidden="true">?</span> How to Export
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-paste-modal">
+          Paste Text
+        </button>
+        <div class="export-group" id="export-controls" hidden>
+          <a class="btn btn-secondary" id="btn-download-html" href="#" download="whatsapp_nlp_report.html">Export HTML</a>
+          <a class="btn btn-ghost" id="btn-download-json" href="#" download="whatsapp_nlp_report.json">JSON</a>
+        </div>
+        <button type="button" class="btn btn-icon" id="theme-toggle" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
+          <span class="theme-label-dark" aria-hidden="true">🌙</span>
+          <span class="theme-label-light" aria-hidden="true">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero / Upload & Sample Switcher -->
+    <section class="hero-card" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <div class="pill-badge">Scikit-Learn NMF • Sentiment &amp; Emotion • Reply Network • TF-IDF Search</div>
+        <h1 id="hero-heading">WhatsApp Group Chat Intelligence</h1>
+        <p class="hero-subtitle">
+          Upload an exported WhatsApp <code>.txt</code> or <code>.zip</code> chat—or try a built-in group chat—to uncover sentiment trends, latent NLP topics, social reply networks, and member personalities.
+        </p>
+
+        <div class="sample-bar">
+          <span class="sample-label">Try sample dataset:</span>
+          <div class="sample-buttons" id="sample-buttons">
+            <button type="button" class="btn btn-primary" data-sample="college_tech_group">
+              🚀 AI Hackathon Squad (Android)
+            </button>
+            <button type="button" class="btn btn-secondary" data-sample="startup_team_chat">
+              💼 Startup Launch Team (iOS)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+        <input type="file" id="file-input" accept=".txt,.zip" class="sr-only">
+        <div class="dropzone-icon" aria-hidden="true">📂</div>
+        <strong class="dropzone-title">Drop WhatsApp export here</strong>
+        <span class="dropzone-hint">Supports Android &amp; iOS <code>.txt</code> or <code>.zip</code> • Processed locally</span>
+        <span class="btn btn-secondary btn-sm">Choose File</span>
+      </label>
+    </section>
+
+    <!-- Status / Error Banner -->
+    <div class="status-banner" id="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- Dashboard Workspace -->
+    <div id="dashboard" hidden>
+      <!-- Active Chat Header -->
+      <section class="chat-banner">
+        <div>
+          <div class="chat-meta-row">
+            <span class="meta-chip" id="meta-format">ANDROID</span>
+            <span class="meta-chip" id="meta-dates">—</span>
+            <span class="meta-chip" id="meta-sessions">—</span>
+          </div>
+          <h2 id="chat-title" class="chat-title">Group Analysis</h2>
+        </div>
+        <div class="sentiment-pill-lg" id="overall-sentiment-pill">
+          <span class="dot"></span>
+          <span id="overall-sentiment-text">Positive (+0.00)</span>
+        </div>
+      </section>
+
+      <!-- KPI Strip -->
+      <section class="kpi-grid" aria-label="Key metrics">
+        <article class="kpi-card">
+          <span class="kpi-label">Total Messages</span>
+          <strong class="kpi-value" id="kpi-messages">0</strong>
+          <span class="kpi-sub" id="kpi-msg-rate">0 / day</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Active Members</span>
+          <strong class="kpi-value" id="kpi-members">0</strong>
+          <span class="kpi-sub" id="kpi-system">0 system events</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Total Words</span>
+          <strong class="kpi-value" id="kpi-words">0</strong>
+          <span class="kpi-sub" id="kpi-avg-words">0 avg / msg</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Avg Sentiment</span>
+          <strong class="kpi-value" id="kpi-sentiment">+0.00</strong>
+          <span class="kpi-sub" id="kpi-sentiment-label">Balanced</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Questions &amp; Links</span>
+          <strong class="kpi-value" id="kpi-q-links">0 / 0</strong>
+          <span class="kpi-sub" id="kpi-media-emojis">0 media • 0 emojis</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Peak Activity</span>
+          <strong class="kpi-value" id="kpi-peak-time">—</strong>
+          <span class="kpi-sub" id="kpi-peak-day">—</span>
+        </article>
+      </section>
+
+      <!-- Executive NLP Insights -->
+      <section class="insights-card" aria-labelledby="insights-heading">
+        <div class="section-head">
+          <h3 id="insights-heading">✨ Executive NLP Insights</h3>
+          <span class="section-sub">Auto-generated summary from statistical &amp; semantic analysis</span>
+        </div>
+        <ul class="insights-list" id="insights-list"></ul>
+      </section>
+
+      <!-- Accessible Tabs -->
+      <section class="tabs-shell">
+        <div class="tablist" role="tablist" aria-label="Analysis views">
+          <button type="button" role="tab" id="tab-overview" aria-selected="true" tabindex="0" data-panel="panel-overview">
+            📊 Overview &amp; Activity
+          </button>
+          <button type="button" role="tab" id="tab-sentiment" aria-selected="false" tabindex="-1" data-panel="panel-sentiment">
+            🎭 Sentiment &amp; Emotions
+          </button>
+          <button type="button" role="tab" id="tab-topics" aria-selected="false" tabindex="-1" data-panel="panel-topics">
+            🧠 Topics &amp; Keywords (NLP)
+          </button>
+          <button type="button" role="tab" id="tab-members" aria-selected="false" tabindex="-1" data-panel="panel-members">
+            🕸️ Members &amp; Network
+          </button>
+          <button type="button" role="tab" id="tab-explorer" aria-selected="false" tabindex="-1" data-panel="panel-explorer">
+            💬 Chat Explorer &amp; Search
+          </button>
+        </div>
+
+        <!-- Panel 1: Overview & Activity -->
+        <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+          <div class="panel-grid two-col">
+            <article class="card span-2">
+              <div class="card-head">
+                <div>
+                  <h3>Message Volume Timeline</h3>
+                  <p class="card-sub">Daily message activity over the group's timespan</p>
+                </div>
+                <span class="badge-soft" id="timeline-span-badge"></span>
+              </div>
+              <div class="chart-wrap" id="chart-timeline"></div>
+            </article>
+
+            <article class="card span-2">
+              <div class="card-head">
+                <div>
+                  <h3>Weekly Activity Heatmap (Day × Hour)</h3>
+                  <p class="card-sub">Darker emerald cells highlight peak conversation windows</p>
+                </div>
+              </div>
+              <div class="heatmap-wrap" id="chart-heatmap"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>24-Hour Rhythm</h3>
+                  <p class="card-sub">When the group is most vocal</p>
+                </div>
+              </div>
+              <div class="chart-wrap" id="chart-hourly"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Message Composition &amp; Top Emojis</h3>
+                  <p class="card-sub">Breakdown by content type and most-used reactions</p>
+                </div>
+              </div>
+              <div id="composition-wrap"></div>
+              <div class="divider"></div>
+              <h4 class="mini-title">Top Emojis</h4>
+              <div class="emoji-grid" id="top-emojis"></div>
+              <div class="divider"></div>
+              <h4 class="mini-title">Top Shared Domains</h4>
+              <div class="domain-list" id="top-domains"></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Panel 2: Sentiment & Emotions -->
+        <div role="tabpanel" id="panel-sentiment" aria-labelledby="tab-sentiment" hidden>
+          <div class="panel-grid two-col">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Sentiment Polarity Breakdown</h3>
+                  <p class="card-sub">Lexicon + Emoji + Negation scoring (-1.0 to +1.0)</p>
+                </div>
+              </div>
+              <div id="sentiment-summary-bars"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>6-Class Emotion Profile</h3>
+                  <p class="card-sub">Joy, Excitement, Gratitude, Curiosity, Frustration &amp; Sadness</p>
+                </div>
+              </div>
+              <div id="emotion-bars"></div>
+            </article>
+
+            <article class="card span-2">
+              <div class="card-head">
+                <div>
+                  <h3>Sentiment Trajectory Over Time</h3>
+                  <p class="card-sub">Daily average polarity score from negative (-1) to positive (+1)</p>
+                </div>
+              </div>
+              <div class="chart-wrap" id="chart-sentiment-trend"></div>
+            </article>
+
+            <article class="card span-2">
+              <div class="card-head">
+                <div>
+                  <h3>Per-Member Sentiment Comparison</h3>
+                  <p class="card-sub">Average polarity and pos/neu/neg ratio per participant</p>
+                </div>
+              </div>
+              <div id="member-sentiment-bars"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>🌟 Most Positive Messages</h3>
+                  <p class="card-sub">Highest compound polarity scores</p>
+                </div>
+              </div>
+              <div class="highlight-list" id="highlights-positive"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>⚡ Most Challenging / Negative</h3>
+                  <p class="card-sub">Lowest compound polarity scores</p>
+                </div>
+              </div>
+              <div class="highlight-list" id="highlights-negative"></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Panel 3: Topics & Keywords (NLP) -->
+        <div role="tabpanel" id="panel-topics" aria-labelledby="tab-topics" hidden>
+          <div class="panel-grid two-col">
+            <article class="card span-2">
+              <div class="card-head">
+                <div>
+                  <h3>Discovered Conversation Topics (Scikit-Learn TF-IDF + NMF)</h3>
+                  <p class="card-sub">Click any topic card to view its messages in the Chat Explorer</p>
+                </div>
+              </div>
+              <div class="topics-grid" id="topics-grid"></div>
+            </article>
+
+            <article class="card span-2">
+              <div class="card-head">
+                <div>
+                  <h3>Interactive TF-IDF Word Cloud</h3>
+                  <p class="card-sub">Sized by combined TF-IDF importance &amp; frequency — click any term to search</p>
+                </div>
+              </div>
+              <div class="wordcloud" id="wordcloud"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Top Bigrams (2-Word Phrases)</h3>
+                  <p class="card-sub">Frequent adjacent word pairs</p>
+                </div>
+              </div>
+              <div id="bigrams-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Top Trigrams (3-Word Phrases)</h3>
+                  <p class="card-sub">Recurring multi-word expressions</p>
+                </div>
+              </div>
+              <div id="trigrams-list"></div>
+            </article>
+
+            <article class="card span-2">
+              <div class="card-head">
+                <div>
+                  <h3>Member Signature Words (Log-Odds Distinctiveness)</h3>
+                  <p class="card-sub">Words each member uses significantly more often than the rest of the group</p>
+                </div>
+              </div>
+              <div class="signature-grid" id="signature-words-grid"></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Panel 4: Members & Network -->
+        <div role="tabpanel" id="panel-members" aria-labelledby="tab-members" hidden>
+          <div class="panel-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Reply &amp; Mention Interaction Network</h3>
+                  <p class="card-sub">Directed edges inferred from conversational turn-taking &amp; @mentions — hover a node to inspect</p>
+                </div>
+              </div>
+              <div class="network-layout">
+                <div class="network-canvas" id="network-graph"></div>
+                <aside class="network-inspector" id="network-inspector">
+                  <h4>Network Inspector</h4>
+                  <p class="card-sub">Hover or click any member node to inspect their strongest reply connections.</p>
+                </aside>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Participant Analytics Leaderboard</h3>
+                  <p class="card-sub">Click any column header to sort</p>
+                </div>
+              </div>
+              <div id="table-sort-status" class="sr-only" role="status" aria-live="polite"></div>
+              <div class="table-scroll" role="region" aria-labelledby="members-table-caption" tabindex="0">
+                <table class="data-table" id="members-table">
+                  <caption id="members-table-caption" class="sr-only">Participant statistics and NLP metrics</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-type="text"><button type="button" commandfor="members-table" command="--sort" aria-description="Sortable">Member</button></th>
+                      <th scope="col" data-type="number" aria-sort="descending"><button type="button" commandfor="members-table" command="--sort" aria-description="Sortable">Messages</button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="members-table" command="--sort" aria-description="Sortable">Words</button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="members-table" command="--sort" aria-description="Sortable">Avg Len</button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="members-table" command="--sort" aria-description="Sortable">Sentiment</button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="members-table" command="--sort" aria-description="Sortable">Reply (min)</button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="members-table" command="--sort" aria-description="Sortable">Starters</button></th>
+                      <th scope="col" data-type="text"><button type="button" commandfor="members-table" command="--sort" aria-description="Sortable">Chronotype</button></th>
+                      <th scope="col">Personality Badges</th>
+                    </tr>
+                  </thead>
+                  <tbody id="members-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Panel 5: Chat Explorer & Search -->
+        <div role="tabpanel" id="panel-explorer" aria-labelledby="tab-explorer" hidden>
+          <article class="card">
+            <div class="explorer-toolbar">
+              <div class="search-box">
+                <input type="search" id="search-query" placeholder="Semantic &amp; keyword search (e.g. 'deadline', 'regex bug', 'celebration')..." aria-label="Search chat messages">
+                <button type="button" class="btn btn-primary" id="btn-search">Search</button>
+              </div>
+              <div class="filter-row">
+                <select id="filter-sender" aria-label="Filter by member">
+                  <option value="">All Members</option>
+                </select>
+                <select id="filter-sentiment" aria-label="Filter by sentiment">
+                  <option value="">All Sentiments</option>
+                  <option value="Positive">Positive</option>
+                  <option value="Neutral">Neutral</option>
+                  <option value="Negative">Negative</option>
+                </select>
+                <select id="filter-emotion" aria-label="Filter by emotion">
+                  <option value="">All Emotions</option>
+                  <option value="Joy">Joy</option>
+                  <option value="Excitement">Excitement</option>
+                  <option value="Gratitude">Gratitude</option>
+                  <option value="Curiosity">Curiosity</option>
+                  <option value="Frustration">Frustration</option>
+                  <option value="Sadness">Sadness</option>
+                </select>
+                <select id="filter-topic" aria-label="Filter by NLP topic">
+                  <option value="">All NLP Topics</option>
+                </select>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="filter-questions"> Questions only
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="filter-links"> Links only
+                </label>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-filters">Reset</button>
+              </div>
+            </div>
+
+            <div class="explorer-meta">
+              <span id="explorer-count">Showing 0 messages</span>
+            </div>
+
+            <div class="chat-feed" id="chat-feed"></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal 1: How to Export WhatsApp Chat -->
+  <dialog id="dialog-export-guide" closedby="any" aria-labelledby="export-guide-title">
+    <div class="dialog-header">
+      <h1 id="export-guide-title">How to Export a WhatsApp Group Chat</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-icon" aria-label="Close dialog">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="guide-cols">
+        <div class="guide-box">
+          <h3>🤖 Android</h3>
+          <ol>
+            <li>Open the WhatsApp group chat you want to analyze.</li>
+            <li>Tap the <strong>⋮ (three dots)</strong> in the top-right corner.</li>
+            <li>Select <strong>More</strong> → <strong>Export chat</strong>.</li>
+            <li>Choose <strong>Without media</strong> (fastest and cleanest).</li>
+            <li>Save or share the <code>.txt</code> or <code>.zip</code> file and drop it here!</li>
+          </ol>
+        </div>
+        <div class="guide-box">
+          <h3>🍎 iPhone (iOS)</h3>
+          <ol>
+            <li>Open the WhatsApp group chat.</li>
+            <li>Tap the <strong>group name</strong> at the top to open Group Info.</li>
+            <li>Scroll down and tap <strong>Export Chat</strong>.</li>
+            <li>Tap <strong>Without Media</strong>.</li>
+            <li>Save the <code>.zip</code> file to Files and upload it directly!</li>
+          </ol>
+        </div>
+      </div>
+      <p class="privacy-note">
+        <strong>Privacy Note:</strong> Everything is parsed and analyzed locally on your own Python server. Nothing is sent to any external AI or cloud service.
+      </p>
+    </div>
+    <form method="dialog" class="dialog-footer">
+      <button type="submit" class="btn btn-primary" autofocus>Got it</button>
+    </form>
+  </dialog>
+
+  <!-- Modal 2: Paste Raw Chat Text -->
+  <dialog id="dialog-paste" closedby="any" aria-labelledby="paste-dialog-title">
+    <div class="dialog-header">
+      <h1 id="paste-dialog-title">Paste WhatsApp Chat Text</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-icon" aria-label="Close dialog">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <label class="field-label" for="paste-title">Chat Title (optional)</label>
+      <input type="text" id="paste-title" class="text-input" placeholder="e.g. Friends Weekend Trip">
+      <label class="field-label" for="paste-textarea">Exported Messages</label>
+      <textarea id="paste-textarea" class="text-area" rows="10" placeholder="02/11/2026, 9:15 am - Aarav: Good morning everyone!&#10;02/11/2026, 9:16 am - Priya: Super excited!! 🔥"></textarea>
+    </div>
+    <div class="dialog-footer">
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost">Cancel</button>
+      </form>
+      <button type="button" class="btn btn-primary" id="btn-run-paste">Analyze Pasted Text</button>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+02/11/2026, 9:14 am - Messages and calls are end-to-end encrypted. No one outside of this chat, not even WhatsApp, can read or listen to them. Tap to learn more.
+02/11/2026, 9:14 am - Aarav created group "AI & NLP Hackathon Squad 🚀"
+02/11/2026, 9:14 am - Aarav added you
+02/11/2026, 9:15 am - Aarav: Good morning everyone! Welcome to the AI & NLP Hackathon Squad 🎉
+02/11/2026, 9:16 am - Priya: Morning Aarav!! Super excited for the hackathon this month 😍🔥
+02/11/2026, 9:18 am - Rohan: Hey folks! Ready to build something awesome. What problem statement are we picking?
+02/11/2026, 9:22 am - Sneha: Hey! I saw the NLP track has a challenge on conversational intelligence and sentiment analysis. Thoughts?
+02/11/2026, 9:25 am - Kabir: Oh that sounds super cool! Let me share the official rulebook link: https://hackathon.dev/rules/nlp-track
+02/11/2026, 9:28 am - Aarav: Thanks @Kabir! That rulebook is super clear. Who wants to handle dataset preprocessing and cleaning?
+02/11/2026, 9:31 am - Meera: I can take care of data cleaning, tokenization, and stopword removal! Have we finalized Python + scikit-learn?
+02/11/2026, 9:34 am - Vikram: Yes Python 3.11 + scikit-learn + NLTK works great. Also check https://scikit-learn.org/stable/ for NMF topic modeling docs.
+02/11/2026, 2:15 pm - Priya: Guys I just sketched the dashboard UI mockup! Sending screenshot now
+02/11/2026, 2:15 pm - Priya: <Media omitted>
+02/11/2026, 2:17 pm - Sneha: Woah @Priya that color palette looks SO clean and modern!! Love the emerald dark mode 😍
+02/11/2026, 2:20 pm - Rohan: Amazing work Priya! Can we also add an interactive word cloud and reply network graph?
+02/11/2026, 2:25 pm - Priya: Definitely! Let's put word cloud in the NLP topics tab and the social graph in members tab.
+02/11/2026, 11:48 pm - Vikram: Anyone still awake? My regex parser keeps breaking on iOS bracketed timestamps 😭😩
+02/11/2026, 11:51 pm - Kabir: Still up! Paste the regex here, probably the narrow non-breaking space before AM/PM!
+02/11/2026, 11:54 pm - Vikram: Wait really?! WhatsApp puts \u202f before AM/PM?! That explains why it failed! Thank you so much @Kabir 🙏🙌
+03/11/2026, 8:05 am - Meera: Morning team! Look at how clean the parser test suite is now:
+All 18 edge cases passing including multiline messages and deleted message tags!
+03/11/2026, 8:12 am - Aarav: Brilliant start Meera! Let's sync at 6 pm today on Discord to finalize our slide deck.
+03/11/2026, 6:05 pm - Rohan: Joining the call in 5 mins, stuck in terrible campus traffic right now 😤😡
+03/11/2026, 6:07 pm - Sneha: No worries Rohan, we'll start with the architecture diagram while you commute.
+03/11/2026, 6:45 pm - Kabir: That sync was super productive! Uploading the notes PDF.
+03/11/2026, 6:45 pm - Kabir: <Media omitted>
+04/11/2026, 10:15 am - Sneha: Quick question: how are we handling sarcasm and emojis in sentiment scoring? 😂🔥 vs 😭💔
+04/11/2026, 10:18 am - Meera: Good question! We should combine a VADER-style word lexicon with an emoji polarity dictionary and negation handling ("not bad" -> positive!).
+04/11/2026, 10:21 am - Vikram: Yes! And punctuation emphasis like "amazing!!!" or ALL CAPS should boost intensity slightly.
+04/11/2026, 10:26 am - Aarav: Love that approach. Let's also classify 6 emotions: joy, excitement, gratitude, curiosity, frustration, sadness.
+04/11/2026, 3:40 pm - Priya: Hey team, quick design poll — should we include a light mode toggle too or only dark mode?
+04/11/2026, 3:42 pm - Rohan: Definitely both light and dark mode! Some judges prefer crisp light mode during daytime demos.
+04/11/2026, 3:45 pm - Kabir: Agreed, system-aware light + dark theme is super thoughtful.
+05/11/2026, 1:10 pm - Rohan: Ugh our baseline topic model gave garbage clusters like "yeah ok lol bro" 😩😞
+05/11/2026, 1:12 pm - Meera: Haha classic chat noise! Add custom WhatsApp stopwords ("media", "omitted", "yeah", "okay", "lol", "bro", "guys") and set min_df=2 in TfidfVectorizer.
+05/11/2026, 1:15 pm - Rohan: Wait that fixed it immediately!! Look at the topics now: Hackathon Planning, Regex & Parser Bugs, UI Design, NLP Sentiment & Modeling 🎉🚀
+05/11/2026, 1:18 pm - Priya: Yesss! That is pure magic 🙌
+05/11/2026, 11:58 pm - Vikram: Late night bug hunt again... why is the heatmap showing UTC instead of local hours? 😅
+06/11/2026, 12:04 am - Kabir: Because timestamps in WhatsApp exports are already local wall-clock time! Don't convert timezone twice 😂
+06/11/2026, 12:06 am - Vikram: Oh man I feel silly, removing the UTC offset now. Thanks Kabir!
+06/11/2026, 9:30 am - Aarav: Good morning! Remember pizza & coffee meetup at the innovation lab at 4 pm today 🍕☕
+06/11/2026, 9:35 am - Priya: Count me in! I'll bring stickers and extra chargers.
+06/11/2026, 9:36 am - Sneha: This message was deleted
+06/11/2026, 9:37 am - Sneha: Oops wrong chat! Yes I'll be there at 4 pm too 😄
+06/11/2026, 4:45 pm - Rohan: <Media omitted>
+06/11/2026, 4:46 pm - Meera: Best team photo ever!! So grateful to work with you all ❤️🙏
+07/11/2026, 11:20 am - Kabir: Check out this benchmark article on TF-IDF vs NMF for short text clustering: https://nlp-insights.org/short-text-nmf
+07/11/2026, 11:25 am - Vikram: Reading it now! Also added cosine similarity search so users can type "deadline" or "bug" and find relevant messages semantically.
+07/11/2026, 5:10 pm - Aarav: Let's run a full dress rehearsal tomorrow at 5 pm. Can everyone test uploading their own real WhatsApp export `.txt` and `.zip` files?
+07/11/2026, 5:14 pm - Priya: Tested with a 15,000-message family group chat and it parsed in under 0.4 seconds! 🚀
+07/11/2026, 5:16 pm - Sneha: Wait 0.4 seconds for 15k messages?! That's awesome!
+08/11/2026, 10:00 am - Meera: Just pushed the exportable HTML report generator and sortable member stats table.
+08/11/2026, 10:05 am - Aarav: Huge milestone team! Are we feeling confident about the final presentation?
+08/11/2026, 10:08 am - Priya: 100% confident! The UI looks stunning and every chart tells a clear story 😍
+08/11/2026, 10:11 am - Rohan: Could not be happier with how this turned out. Let's crush the demo tomorrow! 💪🔥
+08/11/2026, 10:14 am - Kabir: Best of luck everyone! See you at the auditorium at 9 am sharp 🎉👏
+09/11/2026, 4:30 pm - Aarav: WE WON FIRST PLACE IN THE NLP TRACK!! 🏆🎉🥳❤️
+09/11/2026, 4:31 pm - Priya: OMG NO WAY!! CONGRATULATIONS EVERYONE!! 😭🎉🔥
+09/11/2026, 4:32 pm - Meera: All those late nights debugging regex and tuning TF-IDF paid off!! So proud of this team ❤️🙌
+09/11/2026, 4:33 pm - Vikram: WOOHOO!! Thank you all, truly the best squad ever 🚀🥳
+09/11/2026, 4:35 pm - Sneha: Celebration dinner tonight at 8 pm, my treat!! 🍕🎉😍
+09/11/2026, 4:36 pm - Kabir: Legend @Sneha!! See you all at 8!! 🙌🔥
